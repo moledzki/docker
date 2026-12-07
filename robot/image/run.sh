@@ -73,5 +73,6 @@ if [ -z "${KEEP_FULL_OUTPUT_XML}" ] || [ "${KEEP_FULL_OUTPUT_XML}" = "false" ] |
 then
   rebot --removekeywords PASSED --output /var/lib/robot/output/output.xml --log NONE --report NONE /var/lib/robot/output/output.xml
 fi
+robotmetrics --output /var/lib/robot/output/output.xml --inputpath /var/lib/robot/output
 
 return $_test_exit_code

@@ -67,8 +67,11 @@ else
   INCLUDED_TAGS=$(echo "${INCLUDED_TESTS}" | sed 's/,/ OR /g')
   robot --runemptysuite --include "${INCLUDED_TAGS}" --exclude "${EXCLUDED_TAGS}" --splitlog -d /var/lib/robot/output -x /var/lib/robot/output/xunit.xml "${SUITE}"
 fi
+_test_exit_code=$?
 
 if [ -z "${KEEP_FULL_OUTPUT_XML}" ] || [ "${KEEP_FULL_OUTPUT_XML}" = "false" ] || [ "${KEEP_FULL_OUTPUT_XML}" = "0" ]
 then
   rebot --removekeywords PASSED --output /var/lib/robot/output/output.xml --log NONE --report NONE /var/lib/robot/output/output.xml
 fi
+
+return $_test_exit_code

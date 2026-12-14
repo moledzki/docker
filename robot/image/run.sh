@@ -75,4 +75,4 @@ then
 fi
 robotmetrics --output /var/lib/robot/output/output.xml --inputpath /var/lib/robot/output
 
-return $_test_exit_code
+exit $_test_exit_code

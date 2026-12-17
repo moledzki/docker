@@ -58,21 +58,27 @@ cd /var/lib/robot/input/Zosia || exit
 # Zamiana przecinków na ' OR ' w EXCLUDED_TESTS, jeśli istnieją
 EXCLUDED_TAGS=$(echo "${EXCLUDED_TESTS}" | sed 's/,/ OR /g')
 
+echo "Rozpoczynam wykonywanie testów Robot Framework dla zestawu: ${SUITE}"
 if [ -z "${INCLUDED_TESTS}" ]
 then
   # Jeśli INCLUDED_TESTS jest pusty, używamy tylko exclude
-  robot --runemptysuite --exclude "${EXCLUDED_TAGS}"--splitlog -d /var/lib/robot/output -x /var/lib/robot/output/xunit.xml "${SUITE}"
+  robot --runemptysuite --exclude "${EXCLUDED_TAGS}" --splitlog -d /var/lib/robot/output -x /var/lib/robot/output/xunit.xml "${SUITE}"
+  _test_exit_code=$?
 else
   # Zamiana przecinków na ' OR ' w INCLUDED_TESTS, jeśli istnieją
   INCLUDED_TAGS=$(echo "${INCLUDED_TESTS}" | sed 's/,/ OR /g')
   robot --runemptysuite --include "${INCLUDED_TAGS}" --exclude "${EXCLUDED_TAGS}" --splitlog -d /var/lib/robot/output -x /var/lib/robot/output/xunit.xml "${SUITE}"
+  _test_exit_code=$?
 fi
-_test_exit_code=$?
+echo "Testy Robot Framework zakończyły się kodem: ${_test_exit_code}"
 
 if [ -z "${KEEP_FULL_OUTPUT_XML}" ] || [ "${KEEP_FULL_OUTPUT_XML}" = "false" ] || [ "${KEEP_FULL_OUTPUT_XML}" = "0" ]
 then
+  echo "Przygotowuję raport Robot Framework..."
   rebot --removekeywords PASSED --output /var/lib/robot/output/output.xml --log NONE --report NONE /var/lib/robot/output/output.xml
 fi
+echo "Generuję metryki testów..."
 robotmetrics --output /var/lib/robot/output/output.xml --inputpath /var/lib/robot/output
 
-exit $_test_exit_code
+echo "Kończę działanie z kodem Robot Framework: ${_test_exit_code}"
+exit "$_test_exit_code"

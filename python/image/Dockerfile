@@ -1,4 +1,4 @@
-FROM moledzki/ubuntu:26.04-2
+FROM moledzki/ubuntu:26.04-3
 LABEL org.opencontainers.image.authors="Maciej Olędzki <maciej.oledzki@gmail.com>"
 LABEL org.opencontainers.image.licenses="MIT"
 

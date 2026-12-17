@@ -1,4 +1,4 @@
-FROM moledzki/python:u26.04-p3.14.4-2
+FROM moledzki/python:u26.04-p3.14.4-3
 LABEL org.opencontainers.image.authors="Maciej Olędzki <maciej.oledzki@gmail.com>"
 LABEL org.opencontainers.image.licenses="MIT"
 

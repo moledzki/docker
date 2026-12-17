@@ -1,6 +1,7 @@
 #FROM moledzki/ubuntu:14.04.5
 FROM moledzki/ubuntu:20.04-1
-MAINTAINER Maciej Olędzki <maciej.oledzki@gmail.com>
+LABEL org.opencontainers.image.authors="Maciej Olędzki <maciej.oledzki@gmail.com>"
+LABEL org.opencontainers.image.licenses="MIT"
 
 RUN locale-gen en_GB && locale-gen en_GB.UTF-8 && update-locale
 

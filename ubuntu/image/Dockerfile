@@ -1,5 +1,6 @@
 FROM ubuntu:26.04
-MAINTAINER Maciej Olędzki <maciej.oledzki@gmail.com>
+LABEL org.opencontainers.image.authors="Maciej Olędzki <maciej.oledzki@gmail.com>"
+LABEL org.opencontainers.image.licenses="MIT"
 
 ENV LC_ALL en_US.UTF-8
 ENV DEBIAN_FRONTEND noninteractive

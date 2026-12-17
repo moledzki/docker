@@ -1,5 +1,6 @@
 FROM moledzki/ubuntu:26.04-2
-MAINTAINER Maciej Olędzki <maciej.oledzki@gmail.com>
+LABEL org.opencontainers.image.authors="Maciej Olędzki <maciej.oledzki@gmail.com>"
+LABEL org.opencontainers.image.licenses="MIT"
 
 #COPY pip-9.0.1.tar.gz /
 
